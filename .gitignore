@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.eve/
+.output/
+.vercel/
+.next/
+dist/
+coverage/
+work/
+*.log
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
