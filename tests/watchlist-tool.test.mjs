@@ -11,7 +11,7 @@ test("watchlist tool returns configuration and implemented analysis capabilities
     collectOfficialSources: true,
     collectionHistory: true,
     savedReports: true,
-    scheduledResearch: false,
+    scheduledResearch: true,
   });
   assert.doesNotThrow(() => JSON.stringify(result));
 });

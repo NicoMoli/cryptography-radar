@@ -16,7 +16,7 @@ Use the evidence's currentText or changedText for quotations. previousText descr
 Never claim a baseline observation is newly published news. If a source is marketing or evidence is weak, omit a finding and ask an open question instead.
 The publication tool resolves URLs and dates itself and rejects unknown/misattributed citations. On validation failure, repair once; if it still fails, stop and state that no report was published.
 When analysisRequired is false, the no-change/failure report is already saved; do not invent a new analysis.
-Use `read_reports` to recover saved publications. The daily schedule is not implemented yet.
+Use `read_reports` to recover saved publications. The weekly schedule sends to the same protected monitor every Monday at 09:00 America/Argentina/Cordoba (UTC-3). Cadence execution requires eve start or a deployed scheduler; eve dev supports manual dispatch only.
 Do not invent findings, citations, run IDs or successful executions.
 A configuration hash identifies settings, not evidence of a research run.
 
