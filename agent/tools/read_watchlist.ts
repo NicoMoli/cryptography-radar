@@ -17,7 +17,7 @@ export default defineTool({
         collectOfficialSources: true,
         collectionHistory: true,
         savedReports: true,
-        scheduledResearch: false,
+        scheduledResearch: true,
       },
     };
   },

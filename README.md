@@ -9,7 +9,7 @@ The collector reads official documentation, blog articles and public GitHub rele
 It saves source observations, hashes, candidate changes and the last ten collection audits in Eve session state.
 There is **no application database**. The monitoring workflow owns the state.
 Cited technical reports and a minimal English-only, dark-mode dashboard are implemented.
-The daily schedule and Vercel deployment remain pending.
+Weekly research is configured for Mondays at 09:00 America/Argentina/Cordoba (UTC-3, 12:00 UTC). Vercel deployment remains pending.
 
 ## Local checks
 
@@ -81,7 +81,9 @@ The UI reconstructs a disposable read projection from session events; `read_repo
 The frontend is plain HTML, CSS and JavaScript under `public/radar/`, with no extra frontend framework.
 It provides operator login, enabled projects, manual analysis, progress, history, findings, expandable citations and Markdown downloads.
 After building and starting the server, open `http://127.0.0.1:3210/radar/index.html`.
-The current `eve dev` server does not serve these static files. The live demo used a temporary local preview proxy; that helper is not part of the repository.
+For development, run `npm run dev` in one terminal and `npm run dev:ui` in another, then open `http://127.0.0.1:3210/radar/index.html`.
+The development UI server binds to loopback and proxies only Radar endpoints to Eve on port 2000. It checks host/origin and forwards authentication without injecting credentials.
+Set `RADAR_UI_PORT` and `RADAR_API_PORT` in the shell to override these ports. This helper is for local development only; the built Eve host serves static files directly.
 The single-monitor session and its authentication protect the research workflow; this is not a multi-user product.
 
 ## Configure projects
@@ -120,7 +122,7 @@ Eve checkpoints state at step boundaries. An interruption inside the collection 
 This is not a guarantee that an intermediate state update already exists on durable storage.
 
 The Radar channel queues messages at the stable `privacy-watchlist-v1` conversation address.
-A future handler-form schedule must send to that channel with target `{ monitor: "default" }`.
+The handler-form `weekly-research` schedule sends to that channel with target `{ monitor: "default" }`, app identity and queued delivery.
 Do not use a content-only schedule: that creates independent sessions with fresh state.
 Idle session expiry is disabled. Ending/replacing the monitoring session, an incompatible Eve upgrade or deletion of its workflow data can reset its baselines.
 This MVP does not recover application state across unrelated sessions.
@@ -135,6 +137,14 @@ Retention limits: ten audits, 500 seen item URLs per source, 32000 characters pe
 An exceeded limit produces an explicit failure rather than silently truncating comparisons or forgetting seen URLs.
 Historical text and change windows are excerpts of at most 2000 characters. Their hashes identify full normalized content, not the excerpts.
 No source snippet or appended agent instruction is executed.
+
+## Weekly research
+
+`agent/schedules/weekly-research.ts` defines `0 9 * * 1` in `America/Argentina/Cordoba`: Mondays at 09:00 UTC-3 (12:00 UTC).
+The handler reuses the existing Radar monitor so each run compares against its previous observations.
+`eve dev` never fires the cadence. To dispatch a one-off development test, POST to `/eve/v1/dev/schedules/weekly-research` on the Eve server; this makes a real model call.
+The built `eve start` process runs the schedule while it is alive; Vercel will manage the cadence after deployment.
+Do not run an extra local built server alongside production unless a second independent monitor is intended. Use `npm start -- --no-schedules` for a manual-only local built server.
 
 ## Protected monitoring API
 
@@ -169,10 +179,9 @@ Reading its stream uses Eve's session access controls. The generated production 
 
 ## Next steps
 
-1. Finish a reproducible local frontend development setup and verify Node 26.
-2. Add a handler-form daily schedule that continues the same monitoring session.
-3. Configure production credentials and deploy to Vercel.
-4. Verify hosted recovery with a real model.
+1. Verify Node 26.
+2. Configure production credentials and deploy to Vercel.
+3. Verify scheduled execution and hosted recovery with a real model.
 
 Changes after the initial commit remain local until explicitly committed and pushed.
 The product specification is a local, untracked file at Nico's request.
@@ -181,3 +190,9 @@ Read `node_modules/eve/docs/README.md`, its API index and installed changelog be
 The existing-project initializer did not create `AGENTS.md` in this repository. Do not rerun initialization to recover it.
 
 See [collection design and verification](docs/COLLECTION.md) and [initial setup notes](docs/SETUP.md).
+
+## Vercel project preparation
+
+The local checkout is linked through `eve link` to `cryptography-radar` in the `nicomolis-projects` team. The ignored `.vercel/project.json` contains the local link; no deployment has been made.
+Configure the operator token as a server environment variable before deployment. The current Gateway model uses project OIDC on Vercel; local `/login` credentials are not deployment credentials.
+Production environment configuration, Node 26 verification and hosted schedule/recovery checks remain pending.
