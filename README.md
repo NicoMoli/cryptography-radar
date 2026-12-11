@@ -179,8 +179,8 @@ Reading its stream uses Eve's session access controls. The generated production 
 
 ## Next steps
 
-1. Verify Node 26.
-2. Configure production credentials and deploy to Vercel.
+1. Review and merge the runtime configuration PR.
+2. Deploy to Vercel.
 3. Verify scheduled execution and hosted recovery with a real model.
 
 Changes after the initial commit remain local until explicitly committed and pushed.
@@ -194,5 +194,7 @@ See [collection design and verification](docs/COLLECTION.md) and [initial setup 
 ## Vercel project preparation
 
 The local checkout is linked through `eve link` to `cryptography-radar` in the `nicomolis-projects` team. The ignored `.vercel/project.json` contains the local link; no deployment has been made.
-Configure the operator token as a server environment variable before deployment. The current Gateway model uses project OIDC on Vercel; local `/login` credentials are not deployment credentials.
-Production environment configuration, Node 26 verification and hosted schedule/recovery checks remain pending.
+The operator token is configured as a protected Secret in the Vercel Production and Preview environments. Its value is never committed. The current Gateway model uses project OIDC on Vercel; local `/login` credentials are not deployment credentials.
+The project uses Node 26, `npm ci` and `npm run build`. All 44 tests, TypeScript and the Vercel production build passed with Node 26.15.0. The generated Build Output includes the Radar API, static UI and `eve.weekly-research` schedule at Monday 09:00 UTC-3.
+`.vercelignore` explicitly excludes environment files, the local specification and generated workflow/build data from source uploads. Git ignore rules alone do not control Vercel CLI uploads.
+The Git repository is not yet connected for automatic deployments. No deployment has been made; hosted schedule/recovery checks remain pending.

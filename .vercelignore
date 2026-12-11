@@ -1,0 +1,18 @@
+# Keep local credentials, workflow data and the private specification out of uploads.
+.env
+.env.*
+.eve/
+.vercel/
+.output/
+.next/
+node_modules/
+work/
+coverage/
+dist/
+CRYPTOGRAPHY_RADAR_MVP.md
+*.log
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
