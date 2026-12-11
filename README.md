@@ -4,6 +4,9 @@ A configurable research radar for privacy technology. It collects official docum
 
 The application uses TypeScript and Eve. Reports and interface text are in English, and the dashboard uses dark mode.
 
+YouTube video demo:
+https://youtu.be/0QdVHggQHfM
+
 ## Features
 
 - Configure the project watchlist and official source policies in one place.
