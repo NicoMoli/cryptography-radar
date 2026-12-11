@@ -84,6 +84,7 @@ test("reject timeout longer than deadline and excessive concurrency", () => {
 
 test("allow exact host and path descendants without matching siblings", () => {
   const source = fresh().projects[0].sources[2];
+  source.url = "https://github.com/AztecProtocol/aztec-packages/releases";
   assert.equal(isAllowedSourceUrl(source, `${source.url}/tag/v1.0`), true);
   for (const url of [
     "http://github.com/AztecProtocol/aztec-packages/releases",

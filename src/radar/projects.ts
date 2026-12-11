@@ -10,6 +10,7 @@ export type SourceDefinition = {
   extraction: ExtractionStrategy;
   extractionVersion: number;
   discoveryLimit: number;
+  articlePathPrefix?: string;
 };
 
 export type ProjectDefinition = {
@@ -53,11 +54,11 @@ export const radarConfiguration: RadarConfiguration = {
       tags: ["privacy", "zk"],
       sources: [
         {
-          id: "migration-notes",
+          id: "pxe-documentation",
           enabled: true,
-          url: "https://docs.aztec.network/developers/docs/resources/migration_notes",
+          url: "https://docs.aztec.network/developers/docs/foundational-topics/pxe",
           allowedLocations: [
-            { host: "docs.aztec.network", pathPrefix: "/developers/docs/resources/migration_notes" },
+            { host: "docs.aztec.network", pathPrefix: "/developers/docs/foundational-topics/pxe" },
           ],
           kind: "documentation",
           extraction: "article",
@@ -73,13 +74,15 @@ export const radarConfiguration: RadarConfiguration = {
           extraction: "article-index",
           extractionVersion: 1,
           discoveryLimit: 2,
+          articlePathPrefix: "/blog",
         },
         {
           id: "releases",
           enabled: true,
-          url: "https://github.com/AztecProtocol/aztec-packages/releases",
+          url: "https://api.github.com/repos/AztecProtocol/aztec-packages/releases?per_page=3",
           allowedLocations: [
             { host: "github.com", pathPrefix: "/AztecProtocol/aztec-packages/releases" },
+            { host: "api.github.com", pathPrefix: "/repos/AztecProtocol/aztec-packages/releases" },
           ],
           kind: "releases",
           extraction: "release-index",
@@ -98,9 +101,8 @@ export const radarConfiguration: RadarConfiguration = {
         {
           id: "documentation",
           enabled: true,
-          // Discovery seed only. Choose a bounded technical target before live research.
-          url: "https://docs.zama.org/homepage",
-          allowedLocations: [{ host: "docs.zama.org", pathPrefix: "/" }],
+          url: "https://docs.zama.org/protocol/protocol/overview.md",
+          allowedLocations: [{ host: "docs.zama.org", pathPrefix: "/protocol/protocol/overview.md" }],
           kind: "documentation",
           extraction: "article",
           extractionVersion: 1,
@@ -110,17 +112,24 @@ export const radarConfiguration: RadarConfiguration = {
           id: "blog",
           enabled: true,
           url: "https://www.zama.org/blog",
-          allowedLocations: [{ host: "www.zama.org", pathPrefix: "/blog" }],
+          allowedLocations: [
+            { host: "www.zama.org", pathPrefix: "/blog" },
+            { host: "www.zama.org", pathPrefix: "/post" },
+          ],
           kind: "blog",
           extraction: "article-index",
           extractionVersion: 1,
           discoveryLimit: 2,
+          articlePathPrefix: "/post",
         },
         {
           id: "releases",
           enabled: true,
-          url: "https://github.com/zama-ai/tfhe-rs/releases",
-          allowedLocations: [{ host: "github.com", pathPrefix: "/zama-ai/tfhe-rs/releases" }],
+          url: "https://api.github.com/repos/zama-ai/tfhe-rs/releases?per_page=3",
+          allowedLocations: [
+            { host: "github.com", pathPrefix: "/zama-ai/tfhe-rs/releases" },
+            { host: "api.github.com", pathPrefix: "/repos/zama-ai/tfhe-rs/releases" },
+          ],
           kind: "releases",
           extraction: "release-index",
           extractionVersion: 1,
