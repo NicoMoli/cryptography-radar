@@ -13,8 +13,10 @@ export default defineTool({
       configuration: createConfigurationSnapshot(radarConfiguration),
       capabilities: {
         readWatchlist: true,
-        liveResearch: false,
-        savedReports: false,
+        liveResearch: true,
+        collectOfficialSources: true,
+        collectionHistory: true,
+        savedReports: true,
         scheduledResearch: false,
       },
     };

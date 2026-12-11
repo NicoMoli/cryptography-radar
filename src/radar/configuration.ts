@@ -65,6 +65,7 @@ export function validateConfiguration(config: RadarConfiguration): void {
       requireValue(strategies.has(source.extraction), `${label}: unsupported extraction strategy`);
       requireValue(Number.isSafeInteger(source.extractionVersion) && source.extractionVersion > 0, `${label}: invalid extraction version`);
       requireValue(Number.isSafeInteger(source.discoveryLimit) && source.discoveryLimit >= 0, `${label}: invalid discovery limit`);
+      requireValue(source.extraction !== "article-index" || source.discoveryLimit > 0, `${label}: blog discovery requires a positive limit`);
       requireValue(source.allowedLocations.length > 0, `${label}: an allowlist is required`);
       for (const { host, pathPrefix } of source.allowedLocations) {
         requireValue(
@@ -79,6 +80,10 @@ export function validateConfiguration(config: RadarConfiguration): void {
         );
       }
       requireValue(isAllowedSourceUrl(source, source.url), `${label}: source URL is outside its HTTPS allowlist`);
+      if (source.articlePathPrefix !== undefined) {
+        requireValue(source.articlePathPrefix.startsWith("/") && !/[?#%\\]/.test(source.articlePathPrefix), `${label}: invalid article path prefix`);
+        requireValue(isAllowedSourceUrl(source, new URL(`${source.articlePathPrefix}/example`, source.url).href), `${label}: article prefix is outside the allowlist`);
+      }
       if (source.enabled) projectSources++;
     }
     if (project.enabled) {
@@ -100,6 +105,7 @@ export function sourceIdentity(projectId: string, source: SourceDefinition): str
     kind: source.kind,
     extraction: source.extraction,
     extractionVersion: source.extractionVersion,
+    articlePathPrefix: source.articlePathPrefix ?? null,
   });
 }
 

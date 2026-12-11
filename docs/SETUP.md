@@ -21,8 +21,8 @@ Validation checks project/source IDs, source policies, enabled entries and limit
 Detached snapshots preserve metadata for future reports. Source identities exclude display names.
 These functions do not save data or prove end-to-end research behavior.
 
-The future hosted store remains PostgreSQL unless the official scaffold supplies a suitable existing integration.
-No provider is selected or provisioned. Source extraction and live source verification remain pending.
+This initial plan proposed PostgreSQL. Nico later replaced it with native Eve workflow state and no application DB.
+See COLLECTION.md for the implemented design and current verification.
 
 ## Initial installation blocker (resolved)
 
@@ -75,3 +75,22 @@ Choose the smallest frontend layout at the frontend phase. No frontend packages 
 The original specification remains the full product contract.
 This setup only implements the configuration portion of Phase 0a.
 AC14 and AC15 still require collector, persistence, report and frontend integration tests.
+
+## Subsequent collection phase
+
+Nico requested native Eve workflow persistence instead of an application database.
+`collect_sources` and `read_collection` now use one `defineState` slot, with a protected queued monitor channel.
+The collector handles official HTML/Markdown articles, blog discovery and GitHub release JSON.
+The six live source entries passed a read-only smoke check. Unit coverage now has 29 passing tests.
+Real Eve restart recovery passed using a separate mock-model fixture agent.
+Source extraction, collection history and same-session recovery are implemented. Reports, frontend, schedule and hosted recovery remain pending.
+The local MVP specification is still untracked and excluded from commits at Nico's request.
+
+## Current MVP checkpoint — 2026-12-11
+
+The earlier sections record historical setup milestones. Collection, session-owned persistence, cited model analysis and the dashboard are now implemented.
+The UI and generated reports are English-only and the UI uses dark mode exclusively.
+A real GPT-5.5 run consulted six sources and published five findings, checked in the UI and Markdown export.
+The current suite has 42 passing tests, plus strict TypeScript and a mock-model restart recovery integration check.
+Daily scheduling, production credentials, Node 26 verification and Vercel deployment/recovery remain pending.
+See README.md for current commands and the static-frontend development limitation.

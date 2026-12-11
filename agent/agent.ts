@@ -5,7 +5,8 @@ import { radarConfiguration } from "../src/radar/projects.ts";
 validateConfiguration(radarConfiguration);
 
 export default defineAgent({
-  model: "openai/gpt-6-luna-fast",
-  reasoning: "high",
+  model: "openai/gpt-5.5",
+  reasoning: "medium",
   defaultTools: false,
+  limits: { sessionTimeoutMs: false },
 });
